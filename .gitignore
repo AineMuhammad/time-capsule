@@ -24,3 +24,10 @@ npm-debug.log*
 # typescript
 next-env.d.ts
 *.tsbuildinfo
+.vercel
+.env*
+
+# auto-installed agent skills from Vercel Marketplace integrations
+.agents/
+.claude/
+skills-lock.json
