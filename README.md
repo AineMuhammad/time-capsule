@@ -35,7 +35,8 @@ time_capsule/
 ├── lib/
 │   ├── crypto.ts                   AES-256-GCM encrypt/decrypt
 │   ├── validation.ts               Reveal-date rules, message sanitizing
-│   ├── db.ts                       Postgres queries (@vercel/postgres)
+│   ├── db.ts                       Postgres queries (via lib/pg.ts)
+│   ├── pg.ts                       Tagged-template `sql` helper backed by `pg`
 │   ├── rateLimit.ts                Per-IP daily rate limiting
 │   ├── email.ts                    Resend email templates + sending
 │   └── schema.sql                  Table definitions
@@ -108,7 +109,8 @@ existing capsules compromised.
    cp .env.example .env.local
    ```
 
-   - `POSTGRES_URL` — connection string from a Vercel Postgres or Neon database
+   - `POSTGRES_URL` — connection string from a Vercel Postgres or Neon database,
+     or a local Postgres (e.g. `docker run -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:16-alpine`)
    - `ENCRYPTION_KEY` — generate with the command above
    - `RESEND_API_KEY` — from [resend.com](https://resend.com)
    - `EMAIL_FROM` — a sender address verified in Resend

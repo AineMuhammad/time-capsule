@@ -9,15 +9,22 @@ function toISODate(d: Date): string {
   return d.toISOString().slice(0, 10);
 }
 
+// Mirrors the server's UTC-based "today" so the picker's bounds always match
+// what the API will actually accept, regardless of the visitor's timezone.
+function todayUTC(): Date {
+  const now = new Date();
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+}
+
 function getMinDate(): string {
-  const d = new Date();
-  d.setDate(d.getDate() + 1);
+  const d = todayUTC();
+  d.setUTCDate(d.getUTCDate() + 1);
   return toISODate(d);
 }
 
 function getMaxDate(): string {
-  const d = new Date();
-  d.setFullYear(d.getFullYear() + MAX_YEARS_OUT);
+  const d = todayUTC();
+  d.setUTCFullYear(d.getUTCFullYear() + MAX_YEARS_OUT);
   return toISODate(d);
 }
 
@@ -86,6 +93,7 @@ export default function HomePage() {
               year: "numeric",
               month: "long",
               day: "numeric",
+              timeZone: "UTC",
             })}
             .
           </p>

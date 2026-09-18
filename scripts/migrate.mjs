@@ -1,4 +1,4 @@
-import { sql } from "@vercel/postgres";
+import { Pool } from "pg";
 import { readFileSync } from "fs";
 import { fileURLToPath } from "url";
 import path from "path";
@@ -17,11 +17,15 @@ async function main() {
     throw new Error("POSTGRES_URL is not set. Add it to .env.local or your shell environment.");
   }
 
-  for (const statement of statements) {
-    await sql.query(statement);
+  const pool = new Pool({ connectionString: process.env.POSTGRES_URL });
+  try {
+    for (const statement of statements) {
+      await pool.query(statement);
+    }
+    console.log(`Migration complete: ran ${statements.length} statement(s).`);
+  } finally {
+    await pool.end();
   }
-
-  console.log(`Migration complete: ran ${statements.length} statement(s).`);
 }
 
 main()

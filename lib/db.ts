@@ -1,4 +1,4 @@
-import { sql } from "@vercel/postgres";
+import { sql } from "@/lib/pg";
 import { randomUUID } from "crypto";
 
 export interface CapsuleRecord {
