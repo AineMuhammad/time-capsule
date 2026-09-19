@@ -3,6 +3,13 @@
 Write a message to your future self. It stays encrypted and locked until a date
 you choose, then arrives by email.
 
+**Live**: https://timecapsule-seven-eta.vercel.app
+
+<p>
+  <img src="docs/screenshots/homepage.jpg" alt="Time Capsule homepage: email, message, and reveal date form on a dark, warm-accented background" width="49%" />
+  <img src="docs/screenshots/sealed.jpg" alt="Confirmation screen reading 'Sealed. See you on June 15, 2030.'" width="49%" />
+</p>
+
 ## How it works
 
 1. A visitor fills out the form on the homepage: email, message (up to 2000
