@@ -187,3 +187,7 @@ Covers:
 - The `/capsule/[token]` page only renders a capsule that's already been
   delivered (`delivered_at` set), so a guessed/enumerated token before the
   reveal date returns a 404.
+
+## License
+
+Commercial license — see [LICENSE.md](LICENSE.md). Not for redistribution or resale as source code.
